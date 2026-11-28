@@ -1,17 +1,43 @@
-# Echo Chamber - Game Architecture & Mechanics
+# 🔄 Echo Chamber
 
-## 🎮 Game Overview
+**Shape society through the feed.** You run the algorithm for a city's social network. For ten days you decide what people see, and the city reacts.
+
+### [▶ Play it in your browser](https://williankeller.github.io/echo-chamber/)
+
+![Echo Chamber on day 5: engagement is high, mood has dropped, angry citizens fill the city, and three new posts wait in the feed](docs/screenshot.png)
+
+## 🎮 How to Play
 
 Echo Chamber is a social media content moderation simulation game where players control what society sees in their feed. Every decision to boost, hide, or ignore content shapes the mood of society and engagement metrics, leading to different endings based on your editorial style.
+
+1. Each day, **Today's Feed** shows 3 posts: positive, negative, or neutral, on topics like politics, crime, culture, and the economy.
+2. Pick one post and **Boost**, **Hide**, or **Ignore** it. That decision ends the day.
+3. Watch the result. **Engagement** starts at 50% and **Mood** at 0. The city's colours and the stick-figure citizens change with the mood.
+4. After day 10, your choices decide the ending.
+
+The catch: negative content drives engagement, while positive content keeps people happy but barely moves the metrics.
+
+## 🏆 The Five Endings
+
+- 🌈 **Harmony Achieved**: society is at peace (mood ≥ 30) but engagement is low (< 50%), so the platform fires you.
+- 🔥 **Descent into Chaos**: the city riots (mood ≤ -30), engagement soars (≥ 50%), and you get promoted.
+- 👁️ **Surveillance State**: you boosted one political side more than twice as often as the other, and authoritarianism rises.
+- 👻 **Digital Ghost Town**: engagement collapses (≤ 10%) and everyone leaves the platform.
+- 🤷 **Mediocre Middle**: anything else. Nothing gets better, nothing gets worse.
+
+The sections below explain the formulas, thresholds, and code behind the game.
 
 ## 🏗️ Architecture
 
 ### File Structure
 ```
-/game
-├── echo-chamber.html  # Main game UI and styling
-├── game.js           # Game logic and mechanics
-└── README.md         # Documentation
+.
+├── index.html   # Main game UI and styling
+├── game.js      # Game logic and mechanics
+├── docs/
+│   └── screenshot.png
+├── LICENSE
+└── README.md    # Documentation
 ```
 
 ### Core Components
@@ -130,7 +156,7 @@ The game ends after Day 10 with one of five possible endings:
 - **Result**: City riots but you get promoted
 
 ### 3. **Surveillance State** 👁️
-- **Condition**: One political faction boosted >70% of the time
+- **Condition**: One political faction boosted more than twice as often as the other (`left > right × 2` or `right > left × 2`)
 - **Strategy**: Consistently boost only positive OR only negative political content
 - **Result**: Democracy dies, authoritarianism rises
 
@@ -215,3 +241,7 @@ Potential additions for extended gameplay:
 ---
 
 Built with vanilla JavaScript, HTML5, and SVG animations. No external dependencies required.
+
+## 📄 License
+
+[MIT](LICENSE) © Willian Keller
